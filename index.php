@@ -8,8 +8,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     
      
     // $sql = "Select * from users where username='$username' AND password='$password'";
-    $sql = "Select * from admin where username='$username'";
-    $result = mysqli_query($conn, $sql);
+    $stmt = mysqli_prepare($conn, "Select * from admin where username=?");
+    mysqli_stmt_bind_param($stmt, "s", $username);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
     $num = mysqli_num_rows($result);
     if ($num == 1){
         while($row=mysqli_fetch_assoc($result)){
